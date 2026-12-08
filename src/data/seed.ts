@@ -6,7 +6,7 @@
    names of the organisers) stay empty, and the public site hides empty sections.
    Uzbek and Russian text is a draft waiting for review by a native speaker. */
 import type { L } from '../i18n'
-import { SEASON3_CHAIR_QUESTIONS, SEASON3_COMMITTEES, SEASON3_DATE, SEASON3_FAQ, SEASON3_FEE, SEASON3_NEW_COMMITTEES, SEASON3_QUESTIONS, SEASON3_VENUE } from './season3'
+import { SEASON3_CHAIR_QUESTIONS, SEASON3_CHAIRS_CLOSED_NOTE, SEASON3_COMMITTEES, SEASON3_DATE, SEASON3_FAQ, SEASON3_FEE, SEASON3_NEW_COMMITTEES, SEASON3_QUESTIONS, SEASON3_VENUE } from './season3'
 import type { Content, GalleryItem, Photo } from './types'
 
 const same = (text: string): L => ({ en: text, uz: text, ru: text })
@@ -447,6 +447,8 @@ export const seed: Content = {
         ru: 'Представляйте страну в одном комитете. Изучайте, выступайте, договаривайтесь, голосуйте.',
       },
       active: true,
+      closed: false,
+      closedNote: { ...empty },
       questions: SEASON3_QUESTIONS,
       order: 1,
     },
@@ -458,8 +460,10 @@ export const seed: Content = {
         uz: 'Qoʻmitani boshqaring. Bahs adolatli va jonli oʻtishini taʼminlang.',
         ru: 'Ведите комитет. Следите, чтобы дебаты шли честно и не останавливались.',
       },
-      // Chair applications opened on 26 November 2026.
+      // Chair applications opened on 26 November 2026 and closed on 8 December: enough chairs.
       active: true,
+      closed: true,
+      closedNote: { ...SEASON3_CHAIRS_CLOSED_NOTE },
       questions: SEASON3_CHAIR_QUESTIONS,
       order: 2,
     },

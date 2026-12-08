@@ -135,6 +135,8 @@ const asRole = (id: string, o: Raw): RegistrationRole => ({
   name: asL(o.name),
   description: asL(o.description),
   active: o.active !== false,
+  closed: o.closed === true,
+  closedNote: asL(o.closedNote),
   order: num(o.order),
   questions: arr(o.questions)
     .map(obj)

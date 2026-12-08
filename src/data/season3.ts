@@ -327,6 +327,13 @@ export const SEASON3_CHAIR_QUESTIONS: Question[] = [
   ),
 ]
 
+/** Closing chair applications (8 December 2026): enough chairs. */
+export const SEASON3_CHAIRS_CLOSED_NOTE: L = {
+  en: 'We already have enough chairs for Season III. Thank you to everyone who applied!',
+  uz: 'III mavsum uchun yetarlicha rais tanlab oldik. Ariza topshirgan barchaga rahmat!',
+  ru: 'Мы уже набрали достаточно председателей на III сезон. Спасибо всем, кто подал заявку!',
+}
+
 /** FAQ answers that changed now that the date, the fee and the committees are known. */
 export const SEASON3_FAQ: Pick<FaqItem, 'id' | 'answer'>[] = [
   {

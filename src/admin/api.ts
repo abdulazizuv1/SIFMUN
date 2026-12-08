@@ -31,6 +31,7 @@ import {
 } from 'firebase/storage'
 import {
   SEASON3_CHAIR_QUESTIONS,
+  SEASON3_CHAIRS_CLOSED_NOTE,
   SEASON3_COMMITTEES,
   SEASON3_DATE,
   SEASON3_EXTRA_QUESTIONS,
@@ -174,6 +175,16 @@ export async function applyChairUpdate(): Promise<void> {
     { merge: true },
   )
   batch.set(doc(db!, ...UPDATES_DOC), { [CHAIR_UPDATE]: serverTimestamp() }, { merge: true })
+  await batch.commit()
+}
+
+export const CHAIRS_CLOSED_UPDATE = 'chairsClosed'
+
+/** Closes chair applications: the role stays on the page with a thank-you note, and leaves the form. */
+export async function applyChairsClosedUpdate(): Promise<void> {
+  const batch = writeBatch(db!)
+  batch.set(doc(db!, COL.roles, 'chair'), { closed: true, closedNote: SEASON3_CHAIRS_CLOSED_NOTE }, { merge: true })
+  batch.set(doc(db!, ...UPDATES_DOC), { [CHAIRS_CLOSED_UPDATE]: serverTimestamp() }, { merge: true })
   await batch.commit()
 }
 

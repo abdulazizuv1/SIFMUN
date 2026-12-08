@@ -130,12 +130,18 @@ export function Register() {
           </div>
           <ul>
             {roles.map((r, k) => (
-              <li key={r.id} className="rcard" style={i(k + 1)}>
+              <li key={r.id} className={`rcard ${r.closed ? 'rcard--closed' : ''}`} style={i(k + 1)}>
                 <span className="rcard__n" aria-hidden="true">
                   {String(k + 1).padStart(2, '0')}
                 </span>
                 <h3>{tl(r.name)}</h3>
                 <p>{tl(r.description)}</p>
+                {r.closed && (
+                  <div className="rcard__closed">
+                    <span className="chip chip--closed">{t('register.roleClosed')}</span>
+                    <p>{tl(r.closedNote) || t('register.roleClosedNote')}</p>
+                  </div>
+                )}
               </li>
             ))}
           </ul>

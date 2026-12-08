@@ -207,7 +207,9 @@
     "partner": "Your partner’s full name, if you already have one",
     "partnerHint": "This committee works in pairs: two delegates represent one country. Leave the field empty if you apply alone.",
     "venuePhotos": "The venue.",
-    "newToMun": "First time at a Model UN?"
+    "newToMun": "First time at a Model UN?",
+    "roleClosed": "Recruitment closed",
+    "roleClosedNote": "Applications for this role are closed. Thank you to everyone who applied!"
   },
   "notFound": {
     "title": "This page is not on the agenda.",

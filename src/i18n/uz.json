@@ -203,7 +203,9 @@
     "partner": "Sherigingiz boʻlsa, uning toʻliq ismi",
     "partnerHint": "Bu qoʻmita juftlikda ishlaydi: bitta davlatni ikki delegat vakil qiladi. Yakka topshirsangiz, maydonni boʻsh qoldiring.",
     "venuePhotos": "Oʻtkaziladigan joy.",
-    "newToMun": "BMT modelida birinchi martami?"
+    "newToMun": "BMT modelida birinchi martami?",
+    "roleClosed": "Qabul yopildi",
+    "roleClosedNote": "Bu rol uchun arizalar qabuli yopildi. Ariza topshirgan barchaga rahmat!"
   },
   "notFound": {
     "title": "Bu sahifa kun tartibida yoʻq.",

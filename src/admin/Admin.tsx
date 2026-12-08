@@ -5,11 +5,13 @@ import type { User } from 'firebase/auth'
 import { useContent } from '../data/content'
 import { firebaseReady } from '../lib/firebase'
 import {
+  CHAIRS_CLOSED_UPDATE,
   CHAIR_UPDATE,
   FORM_EXTRA_UPDATE,
   SEASON3_UPDATE,
   appliedUpdates,
   applyChairUpdate,
+  applyChairsClosedUpdate,
   applyFormExtraUpdate,
   applySeason3Update,
   checkAdmin,
@@ -362,6 +364,27 @@ function ChairCard({ onDone }: { onDone: () => Promise<void> }) {
   )
 }
 
+function ChairsClosedCard({ onDone }: { onDone: () => Promise<void> }) {
+  return (
+    <UpdateCard
+      flag={CHAIRS_CLOSED_UPDATE}
+      title="Обновление: закрыть набор председателей"
+      button="Закрыть набор председателей"
+      run={applyChairsClosedUpdate}
+      onDone={onDone}
+    >
+      <p>
+        В форме останется только «Делегат». Карточка «Председатель» на странице регистрации останется, с пометкой «Набор закрыт» и
+        текстом на трёх языках:
+      </p>
+      <ul>
+        <li>«Мы уже набрали достаточно председателей на III сезон. Спасибо всем, кто подал заявку!»</li>
+      </ul>
+      <p>Заявки председателей, которые уже пришли, остаются в разделе «Заявки». Открыть набор снова: раздел «Роли и форма заявки», галочка «Набор закрыт».</p>
+    </UpdateCard>
+  )
+}
+
 function FormExtraCard({ onDone }: { onDone: () => Promise<void> }) {
   const [state, setState] = useState<'checking' | 'ready' | 'done' | 'busy'>('checking')
   const [error, setError] = useState('')
@@ -456,6 +479,7 @@ function Overview({ lookup, onOpen, onSaved }: { lookup: Lookup; onOpen: (key: S
       <Season3Card onDone={onSaved} />
       <FormExtraCard onDone={onSaved} />
       <ChairCard onDone={onSaved} />
+      <ChairsClosedCard onDone={onSaved} />
       <h1>Обзор</h1>
       <p className="adm-lede">Оранжевое число показывает, сколько полей в разделе ещё пусто. Пустые секции на сайте просто не показываются.</p>
       <div className="adm-tiles">

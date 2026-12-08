@@ -29,7 +29,7 @@ export function RegistrationForm() {
   const c = useContent()
   const formId = useId()
   const roles = useMemo(
-    () => c.roles.filter((r) => r.active && r.questions.length > 0).sort((a, b) => a.order - b.order),
+    () => c.roles.filter((r) => r.active && !r.closed && r.questions.length > 0).sort((a, b) => a.order - b.order),
     [c.roles],
   )
   const [roleId, setRoleId] = useState(roles[0]?.id ?? '')

@@ -272,13 +272,29 @@ export const SECTIONS: SectionSpec[] = [
     title: 'Роли и форма заявки',
     one: 'роль',
     rowTitle: (d) => en(d.name) || 'Без названия',
-    rowMeta: (d) => `${Array.isArray(d.questions) ? d.questions.length : 0} вопросов${d.active === false ? ' · скрыта' : ''}`,
+    rowMeta: (d) =>
+      `${Array.isArray(d.questions) ? d.questions.length : 0} вопросов${d.active === false ? ' · скрыта' : d.closed === true ? ' · набор закрыт' : ''}`,
     sort: byOrder,
     blank: () => ({ name: L(), description: L(), active: true, order: 10, questions: [] }),
     fields: [
       { key: 'name', label: 'Название роли', type: 'ltext' },
       { key: 'description', label: 'Описание роли', type: 'llong' },
       { key: 'active', label: 'Показывать на сайте и принимать заявки', type: 'bool' },
+      {
+        key: 'closed',
+        label: 'Набор закрыт',
+        type: 'bool',
+        optional: true,
+        hint: 'Роль остаётся на странице регистрации с пометкой «Набор закрыт», но в форме её больше нельзя выбрать.',
+      },
+      {
+        key: 'closedNote',
+        label: 'Текст вместо набора',
+        type: 'ltext',
+        optional: true,
+        when: { key: 'closed', in: ['true'] },
+        hint: 'Например: «Мы уже набрали достаточно председателей, спасибо!» Пусто: стандартная строка.',
+      },
       { key: 'order', label: 'Порядок', type: 'number' },
       {
         key: 'questions',

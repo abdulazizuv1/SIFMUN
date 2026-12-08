@@ -646,3 +646,20 @@
   opacity: 0.6;
   cursor: default;
 }
+
+/* A role that no longer takes applications: still listed, quieter, with its note. */
+.rcard--closed > h3,
+.rcard--closed > p {
+  opacity: 0.6;
+}
+.rcard__closed {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.rcard__closed p {
+  color: var(--ink);
+}

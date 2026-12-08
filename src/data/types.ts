@@ -140,6 +140,10 @@ export type RegistrationRole = {
   name: L
   description: L
   active: boolean
+  /** Shown on the site, but no longer taking applications (for example: enough chairs). */
+  closed: boolean
+  /** What visitors read instead of the form option while the role is closed. Empty: a standard line. */
+  closedNote: L
   questions: Question[]
   order: number
 }
