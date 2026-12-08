@@ -6,12 +6,14 @@ import { useContent } from '../data/content'
 import { firebaseReady } from '../lib/firebase'
 import {
   CHAIRS_CLOSED_UPDATE,
+  DATE_MOVE_UPDATE,
   CHAIR_UPDATE,
   FORM_EXTRA_UPDATE,
   SEASON3_UPDATE,
   appliedUpdates,
   applyChairUpdate,
   applyChairsClosedUpdate,
+  applyDateMoveUpdate,
   applyFormExtraUpdate,
   applySeason3Update,
   checkAdmin,
@@ -364,6 +366,24 @@ function ChairCard({ onDone }: { onDone: () => Promise<void> }) {
   )
 }
 
+function DateMoveCard({ onDone }: { onDone: () => Promise<void> }) {
+  return (
+    <UpdateCard
+      flag={DATE_MOVE_UPDATE}
+      title="Обновление: дата 4 января 2027"
+      button="Поменять дату на 4 января"
+      run={applyDateMoveUpdate}
+      onDone={onDone}
+    >
+      <p>
+        Везде, где на сайте осталось «3 января 2027», станет «4 января 2027», на трёх языках: дата сезона III (обратный отсчёт и
+        главная), ответ в FAQ «Когда и где пройдёт III сезон?» и обязательство в анкете председателя.
+      </p>
+      <p>Меняется только сама дата внутри текста, ваши правки остаются.</p>
+    </UpdateCard>
+  )
+}
+
 function ChairsClosedCard({ onDone }: { onDone: () => Promise<void> }) {
   return (
     <UpdateCard
@@ -457,7 +477,7 @@ function Season3Card({ onDone }: { onDone: () => Promise<void> }) {
       <h2>Обновление: Сезон III, регистрация</h2>
       <p>Одна кнопка запишет в базу всё, что подготовлено для третьего сезона:</p>
       <ul>
-        <li>дата 3 января 2027 и взнос 100 000 сум;</li>
+        <li>дата 4 января 2027 и взнос 100 000 сум;</li>
         <li>шесть комитетов: ЕС (двойная делегация, русский), CEDAW, Security Council, General Assembly, INTERPOL (английский) и HRC (узбекский), с описаниями;</li>
         <li>11 вопросов формы делегата, как в Google-форме;</li>
         <li>новые ответы в FAQ про языки, дату и регистрацию;</li>
@@ -480,6 +500,7 @@ function Overview({ lookup, onOpen, onSaved }: { lookup: Lookup; onOpen: (key: S
       <FormExtraCard onDone={onSaved} />
       <ChairCard onDone={onSaved} />
       <ChairsClosedCard onDone={onSaved} />
+      <DateMoveCard onDone={onSaved} />
       <h1>Обзор</h1>
       <p className="adm-lede">Оранжевое число показывает, сколько полей в разделе ещё пусто. Пустые секции на сайте просто не показываются.</p>
       <div className="adm-tiles">

@@ -178,6 +178,42 @@ export async function applyChairUpdate(): Promise<void> {
   await batch.commit()
 }
 
+export const DATE_MOVE_UPDATE = 'dateJan4'
+
+/* The conference moved from 3 to 4 January 2027. Only the date itself is replaced, inside
+   whatever text is there now, so edits made in the admin are kept. */
+const DATE_SWAPS: [RegExp, string][] = [
+  [/\b3 January 2027\b/g, '4 January 2027'],
+  [/\b3 января 2027\b/g, '4 января 2027'],
+  [/2027-yil 3-yanvar/g, '2027-yil 4-yanvar'],
+]
+const swapDate = (text: unknown): unknown =>
+  typeof text === 'string' ? DATE_SWAPS.reduce((s, [from, to]) => s.replace(from, to), text) : text
+const swapL = (value: unknown): unknown => {
+  if (!value || typeof value !== 'object') return value
+  const o = value as Record<string, unknown>
+  return { ...o, en: swapDate(o.en), uz: swapDate(o.uz), ru: swapDate(o.ru) }
+}
+
+/** Moves Season III to 4 January 2027: its date, every FAQ answer, and every question and option of every role. */
+export async function applyDateMoveUpdate(): Promise<void> {
+  const batch = writeBatch(db!)
+  batch.set(doc(db!, COL.seasons, 'season-3'), { date: SEASON3_DATE }, { merge: true })
+  for (const f of await listDocs(COL.faq)) {
+    batch.set(doc(db!, COL.faq, f.id), { question: swapL(f.question), answer: swapL(f.answer) }, { merge: true })
+  }
+  for (const r of await listDocs(COL.roles)) {
+    const questions = (Array.isArray(r.questions) ? r.questions : []).map((q: Record<string, unknown>) => ({
+      ...q,
+      label: swapL(q.label),
+      options: Array.isArray(q.options) ? q.options.map(swapL) : q.options,
+    }))
+    batch.set(doc(db!, COL.roles, r.id), { questions, description: swapL(r.description), closedNote: swapL(r.closedNote ?? { en: '', uz: '', ru: '' }) }, { merge: true })
+  }
+  batch.set(doc(db!, ...UPDATES_DOC), { [DATE_MOVE_UPDATE]: serverTimestamp() }, { merge: true })
+  await batch.commit()
+}
+
 export const CHAIRS_CLOSED_UPDATE = 'chairsClosed'
 
 /** Closes chair applications: the role stays on the page with a thank-you note, and leaves the form. */

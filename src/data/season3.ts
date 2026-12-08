@@ -1,5 +1,5 @@
 /* Season III: everything the organisers confirmed on 24 November 2026.
-   Date 3 January 2027, fee 100,000 UZS, six committees, each with its own working
+   Date 4 January 2027 (moved from the 3rd on 8 December 2026), fee 100,000 UZS, six committees, each with its own working
    language, and the delegate application rebuilt from the Google Form used so far.
 
    Used twice: by the seed (a fresh database starts with it) and by the admin's
@@ -12,7 +12,7 @@
 import type { L } from '../i18n'
 import type { Committee, FaqItem, GalleryItem, Question, SeasonCommittee } from './types'
 
-export const SEASON3_DATE = '2027-01-03'
+export const SEASON3_DATE = '2027-01-04'
 
 export const SEASON3_FEE: L = { en: '100,000 UZS', uz: '100 000 soʻm', ru: '100 000 сум' }
 
@@ -317,9 +317,9 @@ export const SEASON3_CHAIR_QUESTIONS: Question[] = [
     'commit',
     'multiple',
     {
-      en: 'If I am selected, I commit to chairing my committee for the whole conference on 3 January 2027, to preparing for it in advance and to following the instructions of the Secretariat.',
-      uz: 'Agar tanlansam, 2027-yil 3-yanvardagi konferensiya davomida oʻz qoʻmitamga toʻliq raislik qilishga, unga oldindan tayyorlanishga va kotibiyat koʻrsatmalariga amal qilishga majburiyat olaman.',
-      ru: 'Если меня выберут, я обязуюсь вести свой комитет всю конференцию 3 января 2027 года, заранее к ней подготовиться и следовать указаниям секретариата.',
+      en: 'If I am selected, I commit to chairing my committee for the whole conference on 4 January 2027, to preparing for it in advance and to following the instructions of the Secretariat.',
+      uz: 'Agar tanlansam, 2027-yil 4-yanvardagi konferensiya davomida oʻz qoʻmitamga toʻliq raislik qilishga, unga oldindan tayyorlanishga va kotibiyat koʻrsatmalariga amal qilishga majburiyat olaman.',
+      ru: 'Если меня выберут, я обязуюсь вести свой комитет всю конференцию 4 января 2027 года, заранее к ней подготовиться и следовать указаниям секретариата.',
     },
     true,
     14,
@@ -347,9 +347,9 @@ export const SEASON3_FAQ: Pick<FaqItem, 'id' | 'answer'>[] = [
   {
     id: 'when-where',
     answer: {
-      en: 'On 3 January 2027 at Fergana Digital Hub.',
-      uz: '2027-yil 3-yanvar kuni, Fergana Digital Hub.',
-      ru: '3 января 2027 года в Fergana Digital Hub.',
+      en: 'On 4 January 2027 at Fergana Digital Hub.',
+      uz: '2027-yil 4-yanvar kuni, Fergana Digital Hub.',
+      ru: '4 января 2027 года в Fergana Digital Hub.',
     },
   },
   {
